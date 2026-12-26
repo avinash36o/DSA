@@ -18,111 +18,67 @@ public:
         int nR = redEdges.size(), nB = blueEdges.size();
         vector<bool>rVis(n,false), bVis(n,false);
 
+        //build red edges graph
+        vector<vector<int>>rEdges(n);
+        for(int i=0; i<nR; i++){
+            rEdges[redEdges[i][0]].push_back(redEdges[i][1]);
+        }
+ 
+        //build blue edges graph
+        vector<vector<int>>bEdges(n);
+        for(int i=0; i<nB; i++){
+            bEdges[blueEdges[i][0]].push_back(blueEdges[i][1]);
+        }
+
         //first BFS red
-        for (int i = 0; i < nR; i++) {
-            if (redEdges[i][0] == 0) {
-                q.push(Edge(redEdges[i][1], 1, 0));
-                int v=redEdges[i][1];
-                ans[v]=(v==0 ? 0 : 1);
-            }
+        for (int x: rEdges[0]) {
+            rVis[x]=true;
+            q.push(Edge(x, 1, 0));
+            ans[x]=(x==0 ? 0 : 1);
+        }
+
+        //second BFS blue
+        for (int x: bEdges[0]) {
+            bVis[x]=true;
+            q.push(Edge(x, 1, 1));
+            ans[x]=(x==0 ? 0 : 1);
         }
 
         while (!q.empty()) {
             Edge e = q.front();
             q.pop();
             int u = e.u, l = e.l, color = e.color;
-            //make visit vector
-            if(color){
-                bVis[u]=true;
-            }else{
-                rVis[u]=true;
-            }
 
             // search u in blueEdges
             if (color == 0) {
-                for (int i = 0; i < nB; i++) {
-                    if (blueEdges[i][0] == u && !bVis[blueEdges[i][1]]) {
-                        int v=blueEdges[i][1];
-                        q.push(Edge(v, l+1, !color));
-                        // cout<<v<< l+1<< !color<<" ";
-                        if(ans[v]==-1){
-                            ans[v]=l+1;
+                for (int x: bEdges[u]) {
+                    if (!bVis[x]) {
+                        bVis[x]=true;
+                        q.push(Edge(x, l+1, !color));
+                        if(ans[x]==-1){
+                            ans[x]=l+1;
                         }else{
-                            ans[v]=min(ans[v], l+1);
+                            ans[x]=min(ans[x], l+1);
                         }
                     }
                 }
             }
             // search u in redEdges
             if (color == 1) {
-                for (int i = 0; i < nR; i++) {
-                    if (redEdges[i][0] == u && !rVis[redEdges[i][1]]) {
-                        int v=redEdges[i][1];
-                        q.push(Edge(v, l+1, !color));
-                        // cout<<v<< l+1<< !color<<" ";
-                        if(ans[v]==-1){
-                            ans[v]=l+1;
+                for (int x: rEdges[u]) {
+                    if (!rVis[x]) {
+                        rVis[x]=true;
+                        q.push(Edge(x, l+1, !color));
+                        if(ans[x]==-1){
+                            ans[x]=l+1;
                         }else{
-                            ans[v]=min(ans[v], l+1);
+                            ans[x]=min(ans[x], l+1);
                         }
                     }
                 }
             }
         }
         
-        rVis=vector<bool>(n,false);
-        bVis=vector<bool>(n,false);
-        //second BFS blue
-        for (int i = 0; i < nB; i++) {
-            if (blueEdges[i][0] == 0) {
-                q.push(Edge(blueEdges[i][1], 1, 1));
-                int v=blueEdges[i][1];
-                ans[v]=(v==0 ? 0 : 1);
-            }
-        }
-
-        while (!q.empty()) {
-            Edge e = q.front();
-            q.pop();
-            int u = e.u, l = e.l, color = e.color;
-            //make visit vector
-            if(color){
-                bVis[u]=true;
-            }else{
-                rVis[u]=true;
-            }
-
-            // search u in blueEdges
-            if (color == 0) {
-                for (int i = 0; i < nB; i++) {
-                    if (blueEdges[i][0] == u && !bVis[blueEdges[i][1]]) {
-                        int v=blueEdges[i][1];
-                        q.push(Edge(v, l+1, !color));
-                        // cout<<v<< l+1<< !color<<" ";
-                        if(ans[v]==-1){
-                            ans[v]=l+1;
-                        }else{
-                            ans[v]=min(ans[v], l+1);
-                        }
-                    }
-                }
-            }
-            // search u in redEdges
-            if (color == 1) {
-                for (int i = 0; i < nR; i++) {
-                    if (redEdges[i][0] == u && !rVis[redEdges[i][1]]) {
-                        int v=redEdges[i][1];
-                        q.push(Edge(v, l+1, !color));
-                        // cout<<v<< l+1<< !color<<" ";
-                        if(ans[v]==-1){
-                            ans[v]=l+1;
-                        }else{
-                            ans[v]=min(ans[v], l+1);
-                        }
-                    }
-                }
-            }
-        }
         return ans;
     }
 };
