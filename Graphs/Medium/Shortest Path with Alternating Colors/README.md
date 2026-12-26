@@ -7,12 +7,13 @@
 | **Language** | cpp |
 | **Solved On** | December 26, 2026 |
 | **Link** | [View Problem](https://leetcode.com/problems/shortest-path-with-alternating-colors/) |
-| **Runtime** | 9 ms |
-| **Memory** | 17.8 MB |
+| **Runtime** | 4 ms |
+| **Memory** | 18.6 MB |
 
 ## Approach
 
-Do bfs for alternate colors.
+do alternate color bfs. 
+
 
 ## Problem Description
 
