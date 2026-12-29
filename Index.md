@@ -71,6 +71,7 @@ All solved problems organized by pattern/category.
 - [Contiguous Array](./LeetCode/Medium/Contiguous%20Array) - *Medium*
 
 ## Trees
+- [Binary Tree Postorder Traversal](./LeetCode/Easy/Binary%20Tree%20Postorder%20Traversal) - *Easy*
 - [Vertical Order Traversal of a Binary Tree](./LeetCode/Hard/Vertical%20Order%20Traversal%20of%20a%20Binary%20Tree) - *Hard*
 - [Symmetric Tree](./LeetCode/Easy/Symmetric%20Tree) - *Easy*
 - [K-th Largest Perfect Subtree Size in Binary Tree](./LeetCode/Medium/K-th%20Largest%20Perfect%20Subtree%20Size%20in%20Binary%20Tree) - *Medium*
