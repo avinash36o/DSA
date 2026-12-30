@@ -71,6 +71,7 @@ All solved problems organized by pattern/category.
 - [Contiguous Array](./LeetCode/Medium/Contiguous%20Array) - *Medium*
 
 ## Trees
+- [Binary Tree Inorder Traversal](./LeetCode/Easy/Binary%20Tree%20Inorder%20Traversal) - *Easy*
 - [Binary Tree Postorder Traversal](./LeetCode/Easy/Binary%20Tree%20Postorder%20Traversal) - *Easy*
 - [Vertical Order Traversal of a Binary Tree](./LeetCode/Hard/Vertical%20Order%20Traversal%20of%20a%20Binary%20Tree) - *Hard*
 - [Symmetric Tree](./LeetCode/Easy/Symmetric%20Tree) - *Easy*
